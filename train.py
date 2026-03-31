@@ -579,7 +579,7 @@ HEAD_DIM = 64  # target head dimension for attention (smaller for small GPU)
 WINDOW_PATTERN = "L"  # full attention only (simpler, better for small models)
 
 # Optimization
-TOTAL_BATCH_SIZE = 2**16  # ~65K tokens per optimizer step (reduced for 8GB GPU)
+TOTAL_BATCH_SIZE = 2**17  # ~131K tokens per optimizer step
 EMBEDDING_LR = 0.6  # learning rate for token embeddings (Adam)
 UNEMBEDDING_LR = 0.004  # learning rate for lm_head (Adam)
 MATRIX_LR = 0.04  # learning rate for matrix parameters (Muon)
@@ -591,8 +591,8 @@ WARMDOWN_RATIO = 0.5  # fraction of time budget for LR warmdown
 FINAL_LR_FRAC = 0.0  # final LR as fraction of initial
 
 # Model size
-DEPTH = 4  # number of transformer layers (reduced for 8GB GPU)
-DEVICE_BATCH_SIZE = 16  # per-device batch size (reduced for 8GB GPU)
+DEPTH = 4  # number of transformer layers
+DEVICE_BATCH_SIZE = 32  # per-device batch size (increased for more throughput)
 
 # ---------------------------------------------------------------------------
 # Setup: tokenizer, model, optimizer, dataloader
